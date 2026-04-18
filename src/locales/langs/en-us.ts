@@ -75,6 +75,11 @@ const local: App.I18n.Schema = {
       },
       grayscale: 'Grayscale',
       colourWeakness: 'Colour Weakness',
+      brandColor: {
+        title: 'Brand Color',
+        label: 'Custom Brand Color',
+        desc: 'After selecting the brand color, the primary color, buttons, links, and active states will update automatically'
+      },
       themeColor: {
         title: 'Theme Color',
         primary: 'Primary',

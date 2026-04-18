@@ -75,6 +75,11 @@ const local: App.I18n.Schema = {
       },
       grayscale: '灰色模式',
       colourWeakness: '色弱模式',
+      brandColor: {
+        title: '品牌色',
+        label: '自定义品牌色',
+        desc: '选择品牌色后，主色、按钮、链接、激活态都会自动更新'
+      },
       themeColor: {
         title: '主题颜色',
         primary: '主色',

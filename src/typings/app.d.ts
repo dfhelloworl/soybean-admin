@@ -382,6 +382,11 @@ declare namespace App {
           themeSchema: { title: string } & Record<UnionKey.ThemeScheme, string>;
           grayscale: string;
           colourWeakness: string;
+          brandColor: {
+            title: string;
+            label: string;
+            desc: string;
+          };
           themeColor: {
             title: string;
             followPrimary: string;
