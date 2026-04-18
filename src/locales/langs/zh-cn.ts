@@ -338,7 +338,9 @@ const local: App.I18n.Schema = {
     closeRight: '关闭右侧',
     closeAll: '关闭所有',
     pin: '固定标签',
-    unpin: '取消固定'
+    unpin: '取消固定',
+    copyPath: '复制当前路径',
+    openInNewWindow: '在新窗口打开'
   },
   icon: {
     themeConfig: '主题配置',
