@@ -210,7 +210,14 @@ init();
             @contextmenu="handleContextMenu($event, tab.id)"
           >
             <template #prefix>
-              <SvgIcon :icon="tab.icon" :local-icon="tab.localIcon" class="inline-block align-text-bottom text-16px" />
+              <div class="flex items-center gap-6px">
+                <SvgIcon
+                  v-if="tabStore.isTabRetain(tab.id)"
+                  icon="mdi:pin"
+                  class="inline-block align-text-bottom text-14px text-gray-500 dark:text-gray-400"
+                />
+                <SvgIcon :icon="tab.icon" :local-icon="tab.localIcon" class="inline-block align-text-bottom text-16px" />
+              </div>
             </template>
             <div class="max-w-240px ellipsis-text">{{ tab.label }}</div>
           </PageTab>

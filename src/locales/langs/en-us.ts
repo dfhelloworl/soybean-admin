@@ -342,7 +342,9 @@ const local: App.I18n.Schema = {
     closeRight: 'Close Right',
     closeAll: 'Close All',
     pin: 'Pin Tab',
-    unpin: 'Unpin Tab'
+    unpin: 'Unpin Tab',
+    copyPath: 'Copy Current Path',
+    openInNewWindow: 'Open in New Window'
   },
   icon: {
     themeConfig: 'Theme Configuration',

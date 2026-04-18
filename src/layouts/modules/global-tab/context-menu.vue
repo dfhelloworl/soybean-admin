@@ -26,7 +26,8 @@ const props = withDefaults(defineProps<Props>(), {
 
 const visible = defineModel<boolean>('visible');
 
-const { removeTab, clearTabs, clearLeftTabs, clearRightTabs, fixTab, unfixTab, isTabRetain, homeTab } = useTabStore();
+const tabStore = useTabStore();
+const { removeTab, clearTabs, clearLeftTabs, clearRightTabs, fixTab, unfixTab, isTabRetain, homeTab } = tabStore;
 const { SvgIconVNode } = useSvgIcon();
 
 type DropdownOption = {
@@ -36,8 +37,40 @@ type DropdownOption = {
   disabled?: boolean;
 };
 
+function getTabById(tabId: string) {
+  return tabStore.tabs.find(tab => tab.id === tabId);
+}
+
 const options = computed(() => {
-  const opts: DropdownOption[] = [
+  const opts: DropdownOption[] = [];
+
+  if (props.tabId !== homeTab?.id) {
+    if (isTabRetain(props.tabId)) {
+      opts.push({
+        key: 'unpin',
+        label: $t('dropdown.unpin'),
+        icon: SvgIconVNode({ icon: 'mdi:pin-off-outline', fontSize: 18 })
+      });
+    } else {
+      opts.push({
+        key: 'pin',
+        label: $t('dropdown.pin'),
+        icon: SvgIconVNode({ icon: 'mdi:pin-outline', fontSize: 18 })
+      });
+    }
+  }
+
+  opts.push(
+    {
+      key: 'copyPath',
+      label: $t('dropdown.copyPath'),
+      icon: SvgIconVNode({ icon: 'ant-design:copy-outlined', fontSize: 18 })
+    },
+    {
+      key: 'openInNewWindow',
+      label: $t('dropdown.openInNewWindow'),
+      icon: SvgIconVNode({ icon: 'ant-design:export-outlined', fontSize: 18 })
+    },
     {
       key: 'closeCurrent',
       label: $t('dropdown.closeCurrent'),
@@ -63,23 +96,7 @@ const options = computed(() => {
       label: $t('dropdown.closeAll'),
       icon: SvgIconVNode({ icon: 'ant-design:line-outlined', fontSize: 18 })
     }
-  ];
-
-  if (props.tabId !== homeTab?.id) {
-    if (isTabRetain(props.tabId)) {
-      opts.push({
-        key: 'unpin',
-        label: $t('dropdown.unpin'),
-        icon: SvgIconVNode({ icon: 'mdi:pin-off-outline', fontSize: 18 })
-      });
-    } else {
-      opts.push({
-        key: 'pin',
-        label: $t('dropdown.pin'),
-        icon: SvgIconVNode({ icon: 'mdi:pin-outline', fontSize: 18 })
-      });
-    }
-  }
+  );
 
   const { excludeKeys, disabledKeys } = props;
 
@@ -101,6 +118,28 @@ function hideDropdown() {
 }
 
 const dropdownAction: Record<App.Global.DropdownKey, () => void> = {
+  pin() {
+    fixTab(props.tabId);
+  },
+  unpin() {
+    unfixTab(props.tabId);
+  },
+  copyPath() {
+    const tab = getTabById(props.tabId);
+    if (tab) {
+      const fullUrl = `${window.location.origin}${tab.fullPath}`;
+      navigator.clipboard.writeText(fullUrl).then(() => {
+        window.$message?.success($t('common.updateSuccess'));
+      });
+    }
+  },
+  openInNewWindow() {
+    const tab = getTabById(props.tabId);
+    if (tab) {
+      const fullUrl = `${window.location.origin}${tab.fullPath}`;
+      window.open(fullUrl, '_blank');
+    }
+  },
   closeCurrent() {
     removeTab(props.tabId);
   },
@@ -115,12 +154,6 @@ const dropdownAction: Record<App.Global.DropdownKey, () => void> = {
   },
   closeAll() {
     clearTabs();
-  },
-  pin() {
-    fixTab(props.tabId);
-  },
-  unpin() {
-    unfixTab(props.tabId);
   }
 };
 
